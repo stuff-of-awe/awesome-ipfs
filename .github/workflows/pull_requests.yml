@@ -23,7 +23,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends asciidoctor
-          asciidoctor -S secure -a idprefix= -a idseparator=- -o README.html README.adoc
+          asciidoctor -S secure -e -a idprefix= -a idseparator=- -o README.html README.adoc
       - name: Check README links
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
