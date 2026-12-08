@@ -30,7 +30,6 @@ jobs:
           args: >-
             README.html
             --exclude-all-private
-            --exclude-mail
             --exclude 'ipfs\\.io'
             --accept 200,429
           fail: true
