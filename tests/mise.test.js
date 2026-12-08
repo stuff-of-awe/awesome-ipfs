@@ -34,18 +34,8 @@ describe("mise toolchain policy", () => {
         expect(commandWords(name)).toEqual(command);
     });
 
-    const prettierPin = /^prettier@\d+\.\d+\.\d+$/;
-
-    test.each([
-        ["lint", "--check"],
-        ["fmt", "--write"],
-    ])("%s runs pinned Prettier through Bun", (name, mode) => {
-        expect(commandWords(name)).toEqual([
-            "bunx", "--bun", expect.stringMatching(prettierPin), mode, ".",
-        ]);
-    });
-
-    test("lint and fmt use the same Prettier release", () => {
-        expect(commandWords("lint")[2]).toBe(commandWords("fmt")[2]);
+    test("lint checks formatting and fmt writes with Deno", () => {
+        expect(commandWords("lint")).toEqual(["deno", "fmt", "--check"]);
+        expect(commandWords("fmt")).toEqual(["deno", "fmt"]);
     });
 });
