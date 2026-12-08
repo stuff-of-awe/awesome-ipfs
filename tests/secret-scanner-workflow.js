@@ -26,15 +26,17 @@ function equal(a, b) {
   }
   if (isMap(a) || isMap(b)) {
     if (!isMap(a) || !isMap(b)) return false;
-    const ka = Object.keys(a).sort();
-    const kb = Object.keys(b).sort();
-    return equal(ka, kb) && ka.every((k) => equal(a[k], b[k]));
+    const keys = Object.keys(a);
+    return keys.length === Object.keys(b).length &&
+      keys.every((key) => Object.hasOwn(b, key) && equal(a[key], b[key]));
   }
   return a === b;
 }
 
 function sameSet(a, b) {
-  return equal([...new Set(a)].sort(), [...new Set(b)].sort());
+  const left = new Set(a);
+  const right = new Set(b);
+  return left.size === right.size && [...left].every((value) => right.has(value));
 }
 
 const show = (v) => JSON.stringify(v);
@@ -116,8 +118,9 @@ test("scanning remains enabled for pull requests and default branches", () => {
   assert(sameSet(Object.keys(events).filter((name) => name !== "workflow_dispatch"), ["pull_request", "push"]), `${show(Object.keys(events))} != {pull_request, push}`);
   assertIn(events.pull_request, ["", {}]);
   assert(sameSet(Object.keys(events.push), ["branches"]), `${show(Object.keys(events.push))} != {branches}`);
-  const b = [...events.push.branches].sort();
-  assertEqual(b, ["main", "master"]);
+  const branches = events.push.branches;
+  assert(Array.isArray(branches) && branches.length === 2 && sameSet(branches, ["main", "master"]),
+    `unexpected push branches: ${show(branches)}`);
 });
 
 test("scanner cannot silently skip or ignore failures", () => {
