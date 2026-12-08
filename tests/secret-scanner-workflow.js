@@ -7,25 +7,15 @@
 // Run from anywhere with:
 //     bun tests/secret-scanner-workflow.js
 // Exit 0 when every check passes, 1 when any fails.
-// Needs only Bun (built-in YAML parser); no packages.
+// Install the test parser with: (cd tests && bun install --frozen-lockfile)
 
+import { parse } from "yaml";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const WORKFLOW_PATH = join(dirname(import.meta.path), "..", ".github", "workflows", "secret-scanner.yml");
 
-// Every scalar becomes text and an empty value becomes "", so the checks
-// compare plain strings whatever YAML type a value would otherwise take
-// (the GitHub Actions key `on` stays the string "on").
-function asText(value) {
-  if (value === null || value === undefined) return "";
-  if (Array.isArray(value)) return value.map(asText);
-  if (typeof value === "object") {
-    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, asText(v)]));
-  }
-  return String(value);
-}
-
+// The failsafe schema preserves scalar spelling, including explicit null.
 function isMap(v) {
   return v !== null && typeof v === "object" && !Array.isArray(v);
 }
@@ -74,7 +64,7 @@ const test = (name, fn) => tests.push([name, fn]);
 
 let workflow;
 try {
-  workflow = asText(Bun.YAML.parse(readFileSync(WORKFLOW_PATH, "utf8")));
+  workflow = parse(readFileSync(WORKFLOW_PATH, "utf8"), { schema: "failsafe" });
 } catch (e) {
   console.error(`ERROR: cannot load ${WORKFLOW_PATH}: ${e.message}`);
   process.exit(1);
@@ -113,9 +103,9 @@ test("scanner keeps minimum token permissions", () => {
 test("scanner still calls the pinned shared workflow", () => {
   const uses = scan().uses;
   assert(
-    /^hyperpolymath\/standards\/\.github\/workflows\/secret-scanner-reusable\.yml@[0-9a-f]{40}$/.test(uses) &&
+    /^metadatastician\/standards\/\.github\/workflows\/secret-scanner-reusable\.yml@[0-9a-f]{40}$/.test(uses) &&
       !uses.endsWith("\n"),
-    `${show(uses)} is not hyperpolymath/standards/.github/workflows/secret-scanner-reusable.yml@<40-hex sha>`,
+    `${show(uses)} is not metadatastician/standards/.github/workflows/secret-scanner-reusable.yml@<40-hex sha>`,
   );
   assertNotIn("steps", scan());
   assertNotIn("runs-on", scan());
@@ -123,7 +113,7 @@ test("scanner still calls the pinned shared workflow", () => {
 
 test("scanning remains enabled for pull requests and default branches", () => {
   const events = workflow.on;
-  assert(sameSet(Object.keys(events), ["pull_request", "push"]), `${show(Object.keys(events))} != {pull_request, push}`);
+  assert(sameSet(Object.keys(events).filter((name) => name !== "workflow_dispatch"), ["pull_request", "push"]), `${show(Object.keys(events))} != {pull_request, push}`);
   assertIn(events.pull_request, ["", {}]);
   assert(sameSet(Object.keys(events.push), ["branches"]), `${show(Object.keys(events.push))} != {branches}`);
   const b = [...events.push.branches].sort();

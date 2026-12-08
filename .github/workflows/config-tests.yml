@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: MPL-2.0
+name: Configuration tests
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: 1.4.3
+      - name: Install the locked test parser
+        working-directory: tests
+        run: bun install --frozen-lockfile --ignore-scripts
+      - name: Exercise configuration checks
+        run: |
+          bun tests/secret-scanner-workflow.js
+          bun test tests/secret-scanner-workflow.test.js

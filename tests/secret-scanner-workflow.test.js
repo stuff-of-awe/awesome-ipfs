@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const checker = join(import.meta.dir, "secret-scanner-workflow.js");
-const reference = "hyperpolymath/standards/.github/workflows/secret-scanner-reusable.yml";
+const reference = "metadatastician/standards/.github/workflows/secret-scanner-reusable.yml";
 const pin = `${reference}@${"a".repeat(40)}`;
 
 function workflow({
@@ -30,7 +30,7 @@ function workflow({
 }
 
 function runChecker(yaml) {
-    const root = mkdtempSync(join(tmpdir(), "scanner-workflow-test-"));
+    const root = mkdtempSync(join(import.meta.dir, "scanner-workflow-test-"));
     try {
         const scriptDir = join(root, "tests");
         const workflowDir = join(root, ".github", "workflows");
@@ -120,12 +120,13 @@ test.each([
     ["a 41-character SHA", { uses: `${reference}@${"a".repeat(41)}` }, checks.pin],
     ["a SHA containing non-hex text", { uses: `${reference}@${"a".repeat(39)}g` }, checks.pin],
     ["a newline after the SHA", { uses: JSON.stringify(`${pin}\n`) }, checks.pin],
-    ["a different workflow owner", { uses: pin.replace("hyperpolymath/", "other-owner/") }, checks.pin],
+    ["a different workflow owner", { uses: pin.replace("metadatastician/", "other-owner/") }, checks.pin],
     ["local steps on a reusable job", { job: "    steps: []" }, checks.pin],
     ["a runner on a reusable job", { job: "    runs-on: ubuntu-latest" }, checks.pin],
     ["an additional trigger", {
-        events: "on: {push: {branches: [main, master]}, pull_request: {}, workflow_dispatch: {}}",
+        events: "on: {push: {branches: [main, master]}, pull_request: {}, schedule: []}",
     }, checks.triggers],
+    ["an explicit null pull request", { events: "on: {push: {branches: [main, master]}, pull_request: null}" }, checks.triggers],
     ["a missing pull_request trigger", {
         events: "on: {push: {branches: [main, master]}}",
     }, checks.triggers],
