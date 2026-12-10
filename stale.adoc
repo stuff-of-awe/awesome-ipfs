@@ -2,7 +2,7 @@
 
 This is a list of no longer maintained awesome IPFS projects. This list
 is kept around as a resource for reference. If you find your project on
-this list and you feel it should be on the link:./README.md[Awesome
+this list and you feel it should be on the link:./README.adoc[Awesome
 List], submit a pr and we’ll get it in the right place.
 
 === Table of Contents
@@ -11,6 +11,8 @@ List], submit a pr and we’ll get it in the right place.
 * link:#tools[Tools]
 
 === Apps
+
+* https://github.com/ipfs-shipyard/Durin[Durin] - Archived mobile IPFS share application. Its upload service was retired.
 
 * https://github.com/airsecure/airsecure[AirSecure] - Decentralized two
 factor authentication app built on Textile & IPFS.
@@ -24,6 +26,10 @@ engine Sniffs the DHT gossip and indexes file and directory hashes.
 Metadata and search APIs available.
 
 === Tools
+
+* https://docs.ipfs.tech/case-studies/fleek/[Fleek hosting] - Historical IPFS hosting service, discontinued in January 2026.
+* https://bmannconsulting.com/notes/fission/[Fission] - The company behind the Fission developer platform closed in 2024.
+* https://github.com/kustomzone/solid-ipfs[solid-ipfs source copy] - Stored IPFS hashes using Solid. The original Eximua repository is unavailable.
 
 * https://github.com/RHazDev/Sweet-IPFS[Sweet IPFS] - Full node for
 Android.

@@ -49,8 +49,6 @@ and proving this identity via published social media and web proofs.
 like interface and FUSE filesystem.
 * https://github.com/icidasset/diffuse[Diffuse] - Play music from your
 IPFS node, or any other cloud/distributed storage service you use.
-* https://durin.site/[Durin] - Mobile app for accessing and uploading
-content on the IPFS network.
 * https://github.com/jes/hardbin[Hardbin] - Hardbin is an encrypted
 pastebin, with the decryption key passed in the URL fragment
 * https://github.com/hyprspace/hyprspace[hyprspace] - A Lightweight VPN
@@ -111,7 +109,7 @@ web browser for the distributed web. Supports downloading/uploading data
 from IPFS using the browser’s `+fetch()+` API -
 https://brave.com/ipfs-support/[Brave] - A privacy-focused browser with
 many future forward features. -
-https://github.com/pinnaculum/galacteek[galacteek] - A multi-platform
+https://gitlab.com/galacteek/galacteek[galacteek] - A multi-platform
 Qt5-based browser for the distributed web. -
 https://blogs.opera.com/tips-and-tricks/2021/02/opera-crypto-files-for-keeps-ipfs-unstoppable-domains/[Opera]
 - Opera browser added support for `+ipfs://+` in 2021
@@ -212,8 +210,6 @@ Solidity contract source code verification service
 * https://github.com/simpleaswater/twitter-pinbot[SimpleAsWater Bot] - A
 twitter bot that adds, pins, unpins your tweets to public IPFS network
 using IPFS Cluster.
-* https://github.com/Eximua/solid-ipfs[solid-ipfs] - Using Solid to
-store IPFS Hash privately or publicly.
 * https://gitlab.com/terceranexus6/tellit[Tellit] - Encrypt files before
 uploading them using a keypair or a passphrase.
 * https://github.com/Ideea-inc/vipfs[VIPFS] - Publish your Vue apps
@@ -238,19 +234,13 @@ videos from YouTube (and similar video platforms) and add them to IPFS.
 * http://apillon.io/[Apillon] - a Web3 development platform, offering
 IPFS gateways, IPFS file-pinning via Crust network and IPFS powered
 hosting services for websites and apps.
-* https://ceramic.network/[Ceramic] - Ceramic combines IPFS content
+* https://github.com/ceramicnetwork/js-ceramic[Ceramic] - Ceramic combines IPFS content
 addressing with advanced cryptography and blockchain timestamps to
 guarantee security and verifiability of data.
 * https://www.dappling.network/[dAppling] - Hosting platform with
 automated deployments from GitHub to IPFS
 * https://fileverse.io/[Fileverse] - Encrypted file sharing based on
 IPFS. Share any files with or without a wallet
-* http://fleek.co/[Fleek] - Open Web development platform for building,
-hosting, and storing sites and apps on IPFS, Filecoin, and the Internet
-Computer.
-* https://fission.codes[Fission] - Fission builds open source protocols
-and managed solutions that empower developers to construct scalable and
-secure software applications.
 * https://matters.town/[Matters.town] - Decentralized content
 publication ecosystem.
 * https://peergos.org[Peergos] - Your private, but social, space online.
@@ -277,11 +267,11 @@ scale.
 
 We maintain a list of no longer maintained projects for reference. If
 you see something on this list that’s no longer maintained, please
-submit a PR moving the entry into link:./stale.md[stale.md] and
+submit a PR moving the entry into link:./stale.adoc[stale.adoc] and
 optionally add the reason why it’s marked as stale with an indented
 comment.
 
-link:./stale.md[View the list of stale projects here]
+link:./stale.adoc[View the list of stale projects here]
 
 === Contribute
 
